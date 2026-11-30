@@ -1,0 +1,98 @@
+// Styles the static Payment page cards, bank details table, and category line.
+@use 'variables' as *;
+
+.payment-page {
+  padding: 100px 0;
+
+  .page-header {
+    margin-bottom: 56px;
+  }
+}
+
+.payment-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.payment-card {
+  min-width: 0;
+  border: 1px solid $line;
+  border-radius: $radius;
+  padding: 32px 28px;
+  background: $cream-soft;
+
+  > svg {
+    width: 28px;
+    height: 28px;
+    margin-bottom: 16px;
+    color: $tan-deep;
+  }
+
+  h2 {
+    margin-bottom: 14px;
+    font-size: 1.15rem;
+  }
+
+  > p {
+    margin-bottom: 14px;
+    color: $brown;
+    font-size: 0.86rem;
+  }
+
+  &__details {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.86rem;
+
+    th,
+    td {
+      border-bottom: 1px dashed $line;
+      padding: 9px 0;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th {
+      width: 42%;
+      color: $gold-text;
+      font-size: 0.74rem;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    td {
+      color: $brown;
+      overflow-wrap: anywhere;
+    }
+
+    tr:last-child th,
+    tr:last-child td {
+      border-bottom: 0;
+    }
+  }
+}
+
+.giving-categories {
+  max-width: 760px;
+  margin: 60px auto 0;
+  text-align: center;
+
+  p {
+    margin-top: 10px;
+    color: $brown-deep;
+    font-family: $font-display;
+    font-size: clamp(1.15rem, 2.4vw, 1.4rem);
+  }
+}
+
+@media (max-width: 767px) {
+  .payment-page {
+    padding: 72px 0;
+  }
+
+  .payment-grid {
+    grid-template-columns: 1fr;
+  }
+}

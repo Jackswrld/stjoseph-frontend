@@ -1,25 +1,19 @@
-import { useState } from 'react'
 import { Outlet } from 'react-router-dom'
 import Footer from './Footer'
-import MobileTabBar from './MobileTabBar'
 import Navbar from './Navbar'
-import ScrollToTop from './ScrollToTop'
+import ScrollManager from '../common/ScrollManager'
 
 // Wraps every page with shared navigation, footer, and route content.
 function Layout() {
-  const [isMenuOpen, setIsMenuOpen] = useState(false)
-  const closeMenu = () => setIsMenuOpen(false)
-  const toggleMenu = () => setIsMenuOpen((current) => !current)
-
   return (
     <>
-      <ScrollToTop />
-      <Navbar isOpen={isMenuOpen} onClose={closeMenu} onToggle={toggleMenu} />
-      <main className="site-main">
+      <ScrollManager />
+      <a className="layout__skip-link" href="#main-content">Skip to main content</a>
+      <Navbar />
+      <main className="site-main" id="main-content" tabIndex={-1}>
         <Outlet />
       </main>
       <Footer />
-      <MobileTabBar isMenuOpen={isMenuOpen} onMoreClick={toggleMenu} />
     </>
   )
 }

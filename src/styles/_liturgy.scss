@@ -1,0 +1,294 @@
+@use 'variables' as *;
+
+.liturgy {
+  padding: 100px 0;
+
+  &__header {
+    h1 {
+      margin-top: 12px;
+      font-family: $font-display;
+      font-size: clamp(1.9rem, 3.4vw, 2.6rem);
+    }
+
+    p {
+      margin-top: 18px;
+      color: $brown;
+      font-size: 0.92rem;
+    }
+  }
+}
+
+.liturgy-block {
+  margin-bottom: 64px;
+
+  &:last-child {
+    margin-bottom: 0;
+  }
+
+  &--alt {
+    border: 1px solid $line;
+    border-radius: $radius;
+    padding: 40px 44px;
+    background: $cream-soft;
+  }
+
+  &__head {
+    max-width: 680px;
+
+    h2 {
+      margin: 10px 0;
+      font-size: 1.55rem;
+    }
+
+    p {
+      color: $brown;
+      font-size: 0.92rem;
+    }
+  }
+
+  &__mass-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.4fr;
+    gap: 40px;
+    align-items: start;
+    margin-top: 30px;
+  }
+
+  &__accordion {
+    max-width: 760px;
+    margin-top: 28px;
+    border-top: 1px solid $line;
+
+    details {
+      padding: 16px 4px;
+      border-bottom: 1px solid $line;
+    }
+
+    summary {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      color: $brown-deep;
+      font-family: $font-display;
+      font-size: 1.15rem;
+      list-style: none;
+      cursor: pointer;
+
+      &::-webkit-details-marker {
+        display: none;
+      }
+
+      &::after {
+        margin-left: 16px;
+        color: $tan-deep;
+        content: '+';
+        font-family: $font-body;
+        font-size: 1.3rem;
+      }
+
+      &:focus-visible {
+        outline: 2px solid $tan-deep;
+        outline-offset: 4px;
+      }
+    }
+
+    details[open] summary::after {
+      content: '–';
+    }
+  }
+
+  &__prayer-text {
+    margin-top: 14px;
+    color: $brown;
+    font-size: 0.92rem;
+    line-height: 1.85;
+    white-space: pre-line;
+  }
+
+  &__channel {
+    margin-top: 14px;
+    color: $tan-deep;
+    font-size: 0.86rem;
+    font-style: italic;
+    text-align: left;
+  }
+}
+
+.mass-times-list {
+  max-width: 420px;
+  list-style: none;
+
+  li {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 11px 0;
+    border-bottom: 1px dashed $line;
+    color: $brown;
+    font-size: 0.92rem;
+
+    &:last-child {
+      border-bottom: 0;
+    }
+
+    b {
+      color: $brown-deep;
+      font-weight: 500;
+      white-space: nowrap;
+    }
+  }
+}
+
+.liturgy-block--alt .mass-times-list {
+  max-width: none;
+}
+
+.daily-readings {
+  overflow: hidden;
+  border: 1px solid $line;
+  border-radius: $radius;
+  background: $cream-soft;
+
+  &__date {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 18px;
+    background: $brown-deep;
+    color: $cream-soft;
+    font-size: 0.85rem;
+    letter-spacing: 0.03em;
+
+    svg {
+      flex: 0 0 auto;
+    }
+  }
+
+  &__body {
+    padding: 26px 24px 22px;
+  }
+
+  &__controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 14px;
+
+    button {
+      border: 1px solid $line;
+      border-radius: 2px;
+      padding: 9px 14px;
+      background: $cream-soft;
+      color: $brown-deep;
+      font-size: 0.78rem;
+      cursor: pointer;
+
+      &:hover:not(:disabled) {
+        border-color: $tan-deep;
+        background: $cream;
+      }
+
+      &:disabled {
+        opacity: 0.5;
+        pointer-events: none;
+      }
+    }
+
+    input[type='date'] {
+      flex: 1;
+      min-width: 150px;
+      padding: 9px 10px;
+      border: 1px solid $line;
+      border-radius: 2px;
+      background: $cream;
+      color: $brown-deep;
+      font-family: $font-body;
+      font-size: 0.85rem;
+    }
+  }
+
+  &__frame {
+    position: relative;
+    overflow: hidden;
+    height: 480px;
+    border: 1px solid $line;
+    border-radius: 3px;
+    background: $cream-soft;
+
+    iframe {
+      position: absolute;
+      top: -210px;
+      left: 0;
+      display: block;
+      width: 100%;
+      height: 760px;
+      border: 0;
+      filter: sepia(0.35) saturate(0.75) brightness(1.03) hue-rotate(-6deg);
+      mix-blend-mode: multiply;
+    }
+  }
+
+  &__credit {
+    margin-top: 18px;
+    color: $brown;
+    font-size: 0.72rem;
+    line-height: 1.6;
+    opacity: 0.75;
+
+    a {
+      color: $tan-deep;
+    }
+  }
+
+  &__calendar {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+    margin-top: 20px;
+    padding-top: 18px;
+    border-top: 1px solid $line;
+
+    > span {
+      margin-bottom: 0;
+      color: $gold-text;
+      font-size: 0.78rem;
+      letter-spacing: 0.02em;
+    }
+  }
+}
+
+@media (max-width: 1023px) {
+  .liturgy-block__mass-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 767px) {
+  .liturgy {
+    padding: 72px 0;
+  }
+
+  .liturgy-block--alt {
+    padding: 30px 24px;
+  }
+
+  .mass-times-list li {
+    flex-wrap: wrap;
+    gap: 2px 20px;
+  }
+
+  .daily-readings__body {
+    padding: 20px 16px 18px;
+  }
+
+  .daily-readings__frame {
+    height: 420px;
+
+    iframe {
+      top: -260px;
+      height: 820px;
+    }
+  }
+}

@@ -2,9 +2,18 @@
 @use 'mixins' as *;
 @use 'reset';
 @use 'typography';
+@use 'shared';
+@use 'home-hero';
 @use 'about';
+@use 'about-page';
+@use 'liturgy';
+@use 'page-header';
+@use 'payment';
+@use 'sacraments-page';
 @use 'footer';
 @use 'social-links';
+@use 'navbar';
+@use 'mobile-drawer';
 @use 'gallery-section';
 @use 'gallery-strip';
 @use 'gallery-page';
@@ -16,17 +25,17 @@
 @use 'gallery-hero';
 @use 'gallery-result-count';
 @use 'gallery-lightbox';
+@use 'gallery-api';
 @use 'member-login-page';
 @use 'events-page';
+@use 'get-involved';
+@use 'contact';
+@use 'social-card';
 
 .site-main {
   min-height: 100vh;
   overflow: hidden;
   background: $color-page;
-
-  @include mobile {
-    padding-bottom: 76px;
-  }
 }
 
 .sr-only {
@@ -68,318 +77,6 @@
   &--outline-light {
     border-color: rgba(255, 255, 255, 0.7);
     color: #fff;
-  }
-}
-
-.navbar {
-  position: absolute;
-  z-index: 20;
-  top: 0;
-  left: 0;
-  width: 100%;
-  color: #fff;
-
-  &--solid {
-    position: sticky;
-    background: $color-navy;
-    box-shadow: 0 12px 28px rgba(15, 35, 71, 0.16);
-  }
-
-  &--transparent {
-    background: transparent;
-  }
-
-  &__inner {
-    @include container;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    min-height: 86px;
-    gap: 24px;
-  }
-
-  &__brand {
-    display: flex;
-    align-items: center;
-    flex: 0 0 auto;
-    gap: 12px;
-    font-weight: 800;
-
-    img {
-      width: 52px;
-      height: 52px;
-      object-fit: contain;
-    }
-
-    span {
-      max-width: 150px;
-      line-height: 1.08;
-    }
-  }
-
-  &__links {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex: 1;
-    gap: 18px;
-    font-size: 0.9rem;
-    font-weight: 700;
-
-    a {
-      position: relative;
-      padding: 9px 0;
-
-      &::after {
-        position: absolute;
-        right: 0;
-        bottom: 0;
-        left: 0;
-        height: 3px;
-        border-radius: 999px;
-        background: $color-gold;
-        content: '';
-        opacity: 0;
-        transform: scaleX(0.35);
-        transition:
-          opacity 0.2s ease,
-          transform 0.2s ease;
-      }
-
-      &.active::after,
-      &:hover::after {
-        opacity: 1;
-        transform: scaleX(1);
-      }
-    }
-  }
-
-  &__actions {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-  }
-
-  &__icon-button,
-  &__mobile-search,
-  &__menu-button {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 42px;
-    height: 42px;
-    border: 1px solid rgba(255, 255, 255, 0.25);
-    border-radius: 999px;
-    background: rgba(255, 255, 255, 0.08);
-    color: #fff;
-  }
-
-  &__login {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    min-height: 42px;
-    border: 1px solid rgba(255, 255, 255, 0.55);
-    border-radius: 999px;
-    padding: 0 18px;
-    background: transparent;
-    color: #fff;
-    font-weight: 700;
-  }
-
-  &__menu-button,
-  &__mobile-search,
-  &__mobile-menu {
-    display: none;
-  }
-
-  @include mobile {
-    position: sticky;
-    background: rgba(15, 35, 71, 0.96);
-    backdrop-filter: blur(14px);
-
-    &__inner {
-      min-height: 72px;
-    }
-
-    &__brand img {
-      width: 44px;
-      height: 44px;
-    }
-
-    &__brand span {
-      max-width: 120px;
-      font-size: 0.9rem;
-    }
-
-    &__links,
-    &__actions {
-      display: none;
-    }
-
-    &__mobile-search,
-    &__menu-button {
-      display: inline-flex;
-    }
-
-    &__mobile-search {
-      margin-left: auto;
-    }
-
-    &__mobile-menu {
-      @include container;
-      display: grid;
-      max-height: 0;
-      overflow: hidden;
-      gap: 6px;
-      transition: max-height 0.25s ease;
-
-      a {
-        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-        padding: 14px 4px;
-        font-weight: 700;
-
-        &.active {
-          color: $color-gold;
-        }
-      }
-
-      &--open {
-        max-height: 560px;
-        padding-bottom: 18px;
-      }
-
-      & .navbar__mobile-login {
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        gap: 9px;
-        width: 100%;
-        min-height: 44px;
-        margin-top: 8px;
-        border: 1px solid $color-gold;
-        border-radius: 999px;
-        padding: 10px 16px;
-        color: $color-gold;
-        text-align: center;
-
-        &:focus-visible {
-          outline: 3px solid $color-gold;
-          outline-offset: 3px;
-        }
-      }
-    }
-  }
-}
-
-.hero {
-  position: relative;
-  display: grid;
-  min-height: 730px;
-  overflow: hidden;
-  color: #fff;
-
-  > img {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-  }
-
-  &__overlay {
-    position: absolute;
-    inset: 0;
-    background:
-      linear-gradient(90deg, rgba(15, 35, 71, 0.9), rgba(15, 35, 71, 0.52) 50%, rgba(15, 35, 71, 0.28)),
-      linear-gradient(0deg, rgba(15, 35, 71, 0.55), rgba(15, 35, 71, 0.08));
-  }
-
-  &__content {
-    @include container;
-    position: relative;
-    z-index: 1;
-    align-self: center;
-    max-width: $container;
-    padding-top: 70px;
-  }
-
-  &__label {
-    margin-bottom: 12px;
-    color: $color-gold;
-    font-size: 0.84rem;
-    font-weight: 800;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-  }
-
-  h1 {
-    max-width: 680px;
-    color: #fff;
-    font-size: clamp(3.2rem, 7vw, 5.9rem);
-  }
-
-  &__subtitle {
-    max-width: 620px;
-    margin-top: 22px;
-    color: rgba(255, 255, 255, 0.88);
-    font-size: 1.18rem;
-  }
-
-  &__actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 14px;
-    margin-top: 34px;
-  }
-
-  &__quote {
-    position: absolute;
-    right: max(32px, calc((100vw - $container) / 2));
-    bottom: 80px;
-    z-index: 1;
-    max-width: 360px;
-    margin: 0;
-    color: rgba(255, 255, 255, 0.86);
-    font-family: $font-heading;
-    font-size: 1.12rem;
-    text-align: right;
-
-    cite {
-      display: block;
-      margin-top: 8px;
-      color: $color-gold;
-      font-family: $font-body;
-      font-size: 0.82rem;
-      font-style: normal;
-      font-weight: 800;
-    }
-  }
-
-  @include mobile {
-    min-height: 650px;
-
-    &__content {
-      padding-top: 92px;
-    }
-
-    h1 {
-      font-size: 3.15rem;
-    }
-
-    &__subtitle {
-      font-size: 1rem;
-    }
-
-    &__actions {
-      align-items: stretch;
-      flex-direction: column;
-      max-width: 310px;
-    }
-
-    &__quote {
-      display: none;
-    }
   }
 }
 
@@ -1419,43 +1116,6 @@
     &__content h2 {
       display: block;
       font-size: 2rem;
-    }
-  }
-}
-
-.mobile-tab-bar {
-  display: none;
-
-  @include mobile {
-    position: fixed;
-    z-index: 30;
-    right: 0;
-    bottom: 0;
-    left: 0;
-    display: grid;
-    grid-template-columns: repeat(5, 1fr);
-    min-height: 68px;
-    border-top: 1px solid $color-border;
-    background: rgba(255, 255, 255, 0.96);
-    box-shadow: 0 -12px 30px rgba(15, 35, 71, 0.1);
-
-    a,
-    button {
-      display: grid;
-      place-items: center;
-      gap: 3px;
-      padding: 8px 2px;
-      color: $color-muted;
-      font-size: 0.68rem;
-      font-weight: 800;
-
-      &.active {
-        color: $color-gold;
-      }
-    }
-
-    button {
-      width: 100%;
     }
   }
 }

@@ -1,22 +1,57 @@
+@use 'variables' as *;
+
+:root {
+  --cream: #{$cream};
+  --cream-soft: #{$cream-soft};
+  --tan: #{$tan};
+  --tan-deep: #{$tan-deep};
+  --brown: #{$brown};
+  --brown-deep: #{$brown-deep};
+  --gold: #{$gold};
+  --gold-text: #{$gold-text};
+  --line: #{$line};
+  --shadow: #{$shadow};
+  --radius: #{$radius};
+  --font-body: #{$font-body};
+  --font-display: #{$font-display};
+  --wrap-max: #{$wrap-max};
+}
+
 *,
 *::before,
 *::after {
   box-sizing: border-box;
+  margin: 0;
+  padding: 0;
 }
 
 html {
   scroll-behavior: smooth;
 }
 
-body {
-  margin: 0;
-  min-width: 320px;
-  background: #f7f9fc;
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
 }
 
-img {
-  display: block;
-  max-width: 100%;
+body {
+  min-width: 320px;
+  overflow-x: hidden;
+  background: $cream;
+  color: $brown-deep;
+  font-family: $font-body;
+  font-weight: 300;
+  line-height: 1.6;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  color: $brown-deep;
+  font-family: $font-display;
+  font-weight: 500;
 }
 
 a {
@@ -24,10 +59,15 @@ a {
   text-decoration: none;
 }
 
+img {
+  display: block;
+  max-width: 100%;
+}
+
 button,
 input,
-textarea,
-select {
+select,
+textarea {
   font: inherit;
 }
 
@@ -35,7 +75,15 @@ button {
   cursor: pointer;
 }
 
-:focus-visible {
-  outline: 3px solid rgba(246, 185, 59, 0.75);
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid $gold-text;
   outline-offset: 3px;
+}
+
+[id] {
+  scroll-margin-top: 96px;
 }

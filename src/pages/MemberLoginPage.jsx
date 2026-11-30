@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom'
 
+// TODO(parish): member login section content | ask: church leader
 // Temporary placeholder for the future member login section.
 function MemberLoginPage() {
   return (

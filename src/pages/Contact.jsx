@@ -1,6 +1,22 @@
-// Placeholder page for the Contact route.
+import PageHeader from '../components/common/PageHeader'
+import Reveal from '../components/common/Reveal'
+import ContactInfoAndMap from '../components/contact/ContactInfoAndMap'
+import SocialBlock from '../components/contact/SocialBlock'
+import EnquiryForm from '../components/contact/EnquiryForm'
+import { contactPageHeader } from '../data/contactContent'
+
+// Presents the parish contact details, social cards, and static enquiry form.
 function Contact() {
-  return <h1 className="placeholder-page">Contact</h1>
+  return (
+    <section className="page-section--soft contact-page">
+      <div className="wrap">
+        <Reveal><PageHeader {...contactPageHeader} /></Reveal>
+        <Reveal><ContactInfoAndMap /></Reveal>
+        <Reveal><SocialBlock /></Reveal>
+        <Reveal><EnquiryForm /></Reveal>
+      </div>
+    </section>
+  )
 }
 
 export default Contact

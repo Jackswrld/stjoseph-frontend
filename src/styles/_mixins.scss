@@ -19,10 +19,10 @@
 }
 
 @mixin container {
-  width: min(calc(100% - 40px), $container);
+  width: min(calc(100% - #{$wrap-padding * 2}), $wrap-max);
   margin-inline: auto;
 
   @include mobile {
-    width: min(calc(100% - 28px), $container);
+    width: min(calc(100% - #{$wrap-padding-mobile * 2}), $wrap-max);
   }
 }

@@ -1,0 +1,174 @@
+@use 'variables' as *;
+
+.hero {
+  position: relative;
+  display: flex;
+  min-height: 88vh;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  padding: 120px 24px 100px;
+  background:
+    radial-gradient(ellipse at 50% -10%, rgba($tan, 0.35), transparent 60%),
+    linear-gradient(180deg, $cream 0%, $cream-soft 55%, $cream 100%);
+  text-align: center;
+
+  &__slideshow {
+    position: absolute;
+    z-index: 0;
+    inset: 0;
+    overflow: hidden;
+  }
+
+  &__slide {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    opacity: 0;
+    transition: opacity 1.8s ease;
+
+    &--active {
+      opacity: 1;
+    }
+  }
+
+  &__overlay {
+    position: absolute;
+    z-index: 1;
+    inset: 0;
+    background: linear-gradient(
+      180deg,
+      rgba($cream, 0.88) 0%,
+      rgba($cream, 0.68) 45%,
+      rgba($cream, 0.9) 100%
+    );
+  }
+
+  &__content {
+    position: relative;
+    z-index: 3;
+    width: 100%;
+    max-width: 820px;
+  }
+
+  &__eyebrow {
+    display: block;
+    margin-bottom: 22px;
+  }
+
+  h1 {
+    font-family: $font-display;
+    font-size: clamp(2.4rem, 5.2vw, 4.1rem);
+    font-style: italic;
+    font-weight: 500;
+    line-height: 1.08;
+  }
+
+  &__accent {
+    color: $tan-deep;
+    font-style: normal;
+    font-weight: 600;
+  }
+
+  &__location {
+    margin-top: 20px;
+    color: $brown;
+    font-size: clamp(1rem, 1.6vw, 1.2rem);
+    letter-spacing: 0.03em;
+
+    strong {
+      color: $brown-deep;
+      font-weight: 500;
+    }
+  }
+
+  &__actions {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 18px;
+    margin-top: 42px;
+  }
+}
+
+.rosette {
+  position: absolute;
+  z-index: 2;
+  top: 50%;
+  left: 50%;
+  width: min(1100px, 150vw);
+  height: min(1100px, 150vw);
+  pointer-events: none;
+  opacity: 0.15;
+  transform: translate(-50%, -50%);
+  animation: rosette-spin 140s linear infinite;
+
+  &__circles {
+    fill: none;
+    stroke: $brown;
+    stroke-width: 1;
+  }
+
+  &__spokes {
+    fill: none;
+    stroke: $gold;
+    stroke-width: 1.2;
+  }
+
+  &__cross {
+    fill: none;
+    stroke: $tan;
+    stroke-width: 1;
+  }
+}
+
+@keyframes rosette-spin {
+  to { transform: translate(-50%, -50%) rotate(360deg); }
+}
+
+.mass-chip {
+  position: absolute;
+  z-index: 5;
+  right: 34px;
+  bottom: 30px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border-radius: 3px;
+  padding: 13px 22px;
+  background: $brown-deep;
+  box-shadow: $shadow;
+  color: $cream-soft;
+  font-size: 0.82rem;
+  letter-spacing: 0.03em;
+
+  svg {
+    flex: 0 0 18px;
+  }
+}
+
+@media (max-width: #{$breakpoint-mobile - 1px}) {
+  .hero {
+    padding: 96px 20px 120px;
+  }
+
+  .mass-chip {
+    right: 16px;
+    bottom: 16px;
+    padding: 11px 16px;
+    font-size: 0.74rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rosette {
+    animation: none;
+  }
+
+  .hero__slide {
+    transition: none;
+  }
+}

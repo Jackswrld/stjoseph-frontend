@@ -1,0 +1,282 @@
+@use 'variables' as *;
+
+.about {
+  border-top: 1px solid $line;
+  border-bottom: 1px solid $line;
+  padding: 100px 0;
+  background: $cream-soft;
+}
+
+.about-history {
+  display: grid;
+  grid-template-columns: 1fr;
+  align-items: center;
+  gap: 64px;
+
+  &__visual {
+    width: 100%;
+    max-width: 420px;
+    aspect-ratio: 1 / 1;
+    overflow: hidden;
+    margin: 0 auto;
+    border: 4px solid $cream-soft;
+    border-radius: 50%;
+    background: linear-gradient(160deg, $tan 0%, $tan-deep 55%, $brown 100%);
+    box-shadow: $shadow;
+
+    img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+  }
+
+  &__eyebrow {
+    display: block;
+    margin-bottom: 14px;
+  }
+
+  &__text {
+    h1 {
+      font-family: $font-display;
+      font-size: clamp(1.9rem, 3.4vw, 2.6rem);
+      line-height: 1.12;
+    }
+
+    p {
+      margin-top: 12px;
+      color: $brown;
+      font-size: 1rem;
+    }
+
+    h2 {
+      margin-top: 26px;
+      color: $brown-deep;
+      font-size: 1.15rem;
+    }
+
+    .about-history__section--first h2 {
+      margin-top: 24px;
+    }
+  }
+}
+
+@media (min-width: $breakpoint-tablet) {
+  .about-history {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.mission-vision {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 28px;
+  margin-top: 70px;
+
+  &__card {
+    border: 1px solid $line;
+    border-radius: $radius;
+    padding: 34px 32px;
+    background: $cream-soft;
+  }
+
+  &__icon {
+    display: block;
+    width: 26px;
+    height: 26px;
+    margin-bottom: 16px;
+    color: $tan-deep;
+  }
+
+  h3 {
+    margin-bottom: 12px;
+    font-size: 1.3rem;
+  }
+
+  p {
+    color: $brown;
+    font-size: 0.92rem;
+  }
+}
+
+@media (min-width: $breakpoint-mobile) {
+  .mission-vision {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.clergy-profile {
+  margin-top: 70px;
+
+  &__header {
+    max-width: 640px;
+    margin: 0 auto;
+    text-align: center;
+
+    h3 {
+      margin: 10px 0;
+      font-size: 1.55rem;
+    }
+
+    p {
+      color: $brown;
+      font-size: 0.92rem;
+    }
+  }
+
+  &__grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+    margin-top: 30px;
+  }
+
+  &__message {
+    margin-top: 30px;
+    color: $brown;
+    text-align: center;
+  }
+
+  &__card {
+    overflow: hidden;
+    border: 1px solid $line;
+    border-radius: $radius;
+    padding: 16px 16px 0;
+    background: $cream-soft;
+    text-align: center;
+  }
+
+  &__photo {
+    aspect-ratio: 3 / 4;
+    overflow: hidden;
+    border-radius: 18px;
+    background: linear-gradient(160deg, $tan 0%, $tan-deep 55%, $brown 100%);
+
+    img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+    }
+  }
+
+  &__info {
+    padding: 18px 4px 22px;
+
+    h4 {
+      font-size: 1.1rem;
+      line-height: 1.3;
+      overflow-wrap: anywhere;
+    }
+  }
+
+  &__role {
+    display: block;
+    margin-bottom: 6px;
+  }
+
+  &__description {
+    display: block;
+    margin-top: 4px;
+    color: $brown;
+    font-size: 0.8rem;
+  }
+
+  &__card--skeleton {
+    .clergy-profile__photo {
+      background: linear-gradient(160deg, $tan 0%, $tan-deep 55%, $brown 100%);
+    }
+  }
+
+  &__skeleton-info {
+    display: grid;
+    justify-items: center;
+    gap: 9px;
+    padding: 20px 4px 22px;
+
+    span {
+      display: block;
+      width: 78%;
+      height: 10px;
+      border-radius: 999px;
+      background: rgba(78, 58, 40, 0.18);
+
+      &:first-child {
+        width: 48%;
+        height: 8px;
+      }
+    }
+  }
+
+  &__past-wrap {
+    margin-top: 36px;
+    text-align: center;
+  }
+
+  &__past-panel {
+    max-width: 640px;
+    margin: 26px auto 0;
+    border: 1px solid $line;
+    border-radius: $radius;
+    padding: 28px 32px;
+    background: $cream-soft;
+    text-align: left;
+
+    &[hidden] {
+      display: none;
+    }
+
+    ul {
+      list-style: none;
+    }
+
+    li {
+      border-bottom: 1px dashed $line;
+      padding: 12px 0;
+      color: $brown;
+      font-size: 0.92rem;
+
+      &:last-child {
+        border-bottom: 0;
+      }
+    }
+
+    b {
+      color: $brown-deep;
+    }
+  }
+}
+
+@media (min-width: $breakpoint-tablet) {
+  .clergy-profile__grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: #{$breakpoint-mobile - 1px}) {
+  .about {
+    padding: 72px 0;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .clergy-profile__card {
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+
+    &:hover {
+      transform: translateY(-5px);
+      box-shadow: $shadow;
+    }
+  }
+
+  .clergy-profile__card--skeleton .clergy-profile__photo,
+  .clergy-profile__card--skeleton .clergy-profile__skeleton-info span {
+    animation: clergy-skeleton-pulse 1.4s ease-in-out infinite alternate;
+  }
+
+  @keyframes clergy-skeleton-pulse {
+    to { opacity: 0.55; }
+  }
+}

@@ -1,19 +1,35 @@
-$color-navy: #0f2347;
-$color-navy-soft: #193963;
-$color-gold: #f6b93b;
-$color-page: #f7f9fc;
-$color-card: #ffffff;
-$color-text: #263245;
-$color-muted: #69758a;
-$color-border: #e7ecf3;
-$color-success: #20a66b;
+$cream: #F4EBDD;
+$cream-soft: #FBF6EE;
+$tan: #C4996C;
+$tan-deep: #A9764C;
+$brown: #4E3A28;
+$brown-deep: #2E2116;
+$gold: #9C7A32;
+$gold-text: #7A5F25;
+$line: rgba(78, 58, 40, 0.14);
 
-$font-heading: 'Playfair Display', Georgia, serif;
-$font-body: 'Inter', Arial, sans-serif;
-
-$shadow-card: 0 18px 45px rgba(15, 35, 71, 0.11);
-$radius-card: 12px;
-$container: 1180px;
-
+$shadow: 0 18px 40px rgba(78, 58, 40, 0.12);
+$radius: 4px;
+$font-body: 'Jost', sans-serif;
+$font-display: 'Cormorant Garamond', serif;
+$wrap-max: 1180px;
+$wrap-padding: 32px;
+$wrap-padding-mobile: 20px;
 $breakpoint-mobile: 768px;
 $breakpoint-tablet: 1024px;
+$nav-breakpoint: 1300px; // Exception to our standard breakpoints: seven menu items plus social icons do not fit between 1024 and 1300px, so the hamburger drawer is used below this width.
+
+// Legacy names retained so existing page and component styles keep compiling.
+$color-navy: $brown-deep;
+$color-navy-soft: $brown;
+$color-gold: $gold;
+$color-page: $cream;
+$color-card: $cream-soft;
+$color-text: $brown;
+$color-muted: $tan-deep;
+$color-border: $line;
+$color-success: #20a66b;
+$font-heading: $font-display;
+$shadow-card: $shadow;
+$radius-card: $radius;
+$container: $wrap-max;

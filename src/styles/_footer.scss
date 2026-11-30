@@ -1,101 +1,69 @@
 @use 'variables' as *;
-@use 'mixins' as *;
 
 .footer {
-  margin-top: 0;
-  border-top: 1px solid rgba($color-gold, 0.55);
-  background: $color-navy;
-  color: rgba(255, 255, 255, 0.78);
+  padding: 56px 0 28px;
+  background: $brown-deep;
+  color: rgba(244, 235, 221, 0.75);
 
-  &__inner {
-    @include container;
-    display: grid;
-    grid-template-columns: 1.4fr 1fr 1fr 1.25fr;
-    gap: 32px;
-    padding: 60px 0 46px;
-  }
-
-  h2,
-  h3 {
-    position: relative;
-    margin-bottom: 24px;
-    color: $color-card;
-    font-family: $font-body;
-
-    &::after {
-      position: absolute;
-      bottom: -10px;
-      left: 0;
-      width: 42px;
-      height: 3px;
-      border-radius: 999px;
-      background: $color-gold;
-      content: '';
-    }
-  }
-
-  p,
-  a {
-    display: block;
-    margin-bottom: 9px;
-    font-size: 0.94rem;
-  }
-
-  a:hover {
-    color: $color-gold;
+  &__top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 30px;
+    padding-bottom: 36px;
+    border-bottom: 1px solid rgba(244, 235, 221, 0.14);
   }
 
   &__brand {
-    img {
-      width: 62px;
-      height: 62px;
-      margin-bottom: 14px;
-      object-fit: contain;
-    }
+    display: flex;
+    align-items: center;
+    gap: 12px;
 
-    p {
-      color: $color-gold;
-      font-weight: 800;
+    > img {
+      width: 42px;
+      height: 42px;
+      flex: 0 0 42px;
+      border-radius: 50%;
+      object-fit: cover;
     }
   }
 
-  &__contact p {
-    display: flex;
-    gap: 10px;
-    align-items: flex-start;
+  &__brand-copy,
+  &__name,
+  &__tagline {
+    display: block;
+  }
 
-    svg {
-      flex: 0 0 auto;
-      color: $color-gold;
-    }
+  &__name {
+    color: $cream-soft;
+    font-family: $font-display;
+    font-size: 1.15rem;
+    line-height: 1.2;
+  }
+
+  &__tagline {
+    margin-top: 3px;
+    color: $tan;
+    font-size: 0.72rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
   }
 
   &__bottom {
-    @include container;
     display: flex;
     justify-content: space-between;
-    gap: 18px;
-    padding: 18px 0 28px;
-    border-top: 1px solid rgba(255, 255, 255, 0.1);
-
-    p {
-      margin: 0;
-      font-size: 0.86rem;
-    }
+    flex-wrap: wrap;
+    gap: 12px;
+    padding-top: 24px;
+    font-size: 0.8rem;
   }
 
-  @include mobile {
-    &__inner {
-      grid-template-columns: 1fr;
-      padding: 42px 0 26px;
-    }
-
+  @media (max-width: #{$breakpoint-mobile - 1px}) {
+    &__top,
     &__bottom {
       align-items: flex-start;
       flex-direction: column;
-      padding-bottom: 100px;
     }
   }
 }
-
-

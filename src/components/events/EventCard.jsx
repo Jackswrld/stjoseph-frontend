@@ -1,4 +1,4 @@
-import { ArrowRight, CalendarDays, Clock3, MapPin, Share2 } from 'lucide-react'
+import { ArrowRight, Clock3, MapPin, Share2 } from 'lucide-react'
 import { motion, useReducedMotion } from 'framer-motion'
 import { getDateBadge, formatTimeRange } from '../../utils/eventFormat'
 import useShareEvent from '../../hooks/useShareEvent'
@@ -10,11 +10,11 @@ function EventCard({ event, onViewDetails, showReactions, reactionCounts, onTogg
   const dateBadge = getDateBadge(event.date)
   const { share, status } = useShareEvent(event)
   return (
-    <motion.article className="event-card" initial={reduceMotion ? false : { opacity: 0, y: 14 }}
-      whileInView={reduceMotion ? undefined : { opacity: 1, y: 0 }} viewport={{ once: true }}
+    <motion.article className="event-card card card--hover" initial={reduceMotion ? false : { opacity: 0 }}
+      whileInView={reduceMotion ? undefined : { opacity: 1 }} viewport={{ once: true }}
       transition={{ duration: 0.35, delay: Math.min(index * 0.05, 0.2) }}>
       <div className="event-card__media">
-        {event.image ? <img src={event.image} alt="" loading="lazy" /> : <div className="event-card__placeholder"><CalendarDays size={36} aria-hidden="true" /></div>}
+        {event.image ? <img src={event.image} alt="" loading="lazy" width="640" height="400" /> : <div className="event-card__placeholder" />}
         <time className="event-card__date" dateTime={event.date}><span>{dateBadge.month}</span><strong>{dateBadge.day}</strong></time>
       </div>
       <div className="event-card__body">
@@ -24,7 +24,7 @@ function EventCard({ event, onViewDetails, showReactions, reactionCounts, onTogg
         <p className="event-card__summary">{event.summary}</p>
         <div className={`event-card__actions${showReactions ? ' event-card__actions--with-reactions' : ''}`}>
           <div className="event-card__action-row event-card__action-row--details">
-            <button className="event-card__details" type="button" onClick={() => onViewDetails(event.slug)}>View Details <ArrowRight size={17} aria-hidden="true" /></button>
+            <button className="event-card__details btn btn--outline" type="button" onClick={() => onViewDetails(event.slug)}>View Details <ArrowRight size={17} aria-hidden="true" /></button>
             {!showReactions && <ShareButton share={share} status={status} />}
           </div>
           {showReactions && <>

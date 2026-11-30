@@ -1,53 +1,23 @@
-import { ArrowRight, ChevronDown } from "lucide-react";
-import { useState } from "react";
-import Avatar from "../common/Avatar";
-
-// Displays one clergy bio with desktop and compact mobile expansion controls.
-function ClergyCard({ clergy }) {
-  const [open, setOpen] = useState(false);
+// Displays one API clergy member with an optional portrait and role details.
+function ClergyCard({ member }) {
   return (
-    <article className={`clergy-card clergy-card--${clergy.role_type}`}>
-      <div className="clergy-card__photo">
-        <Avatar name={clergy.name} photo={clergy.photo} />
-        <span className={`clergy-card__badge${clergy.role_type === 'assistant_priest' ? ' clergy-card__badge--navy' : ''}`}>
-          {clergy.badge || clergy.role}
-        </span>
+    <article className="clergy-profile__card">
+      <div className="clergy-profile__photo">
+        {member.photo ? (
+          <img
+            src={member.photo}
+            loading="lazy"
+            alt={member.photo_alt}
+          />
+        ) : null}
       </div>
-      <div className="clergy-card__details">
-        <h3>{clergy.name}</h3>
-        <p className="clergy-card__role">{clergy.role}</p>
-        {clergy.bio && <p
-          className={`clergy-card__bio${open ? " clergy-card__bio--open" : ""}`}
-        >
-          {clergy.bio}
-        </p>}
-        {clergy.bio && <button
-          className="clergy-card__desktop-toggle"
-          type="button"
-          aria-expanded={open}
-          onClick={() => setOpen(!open)}
-        >
-          {open ? "Show Less" : "Read More"} <ArrowRight size={16} />
-        </button>}
+      <div className="clergy-profile__info">
+        {member.eyebrow ? <span className="eyebrow clergy-profile__role">{member.eyebrow}</span> : null}
+        <h4>{member.name}</h4>
+        {member.description ? <span className="clergy-profile__description">{member.description}</span> : null}
       </div>
-      <button
-        className="clergy-card__mobile-toggle"
-        type="button"
-        aria-expanded={open}
-        onClick={() => setOpen(!open)}
-      >
-        <span>
-          <span className="clergy-card__mobile-name">{clergy.name}</span>
-          <span className="clergy-card__role">{clergy.role}</span>
-        </span>
-        <ChevronDown size={20} />
-      </button>
-      {clergy.bio && <div
-        className={`clergy-card__mobile-bio${open ? " clergy-card__mobile-bio--open" : ""}`}
-      >
-        <p>{clergy.bio}</p>
-      </div>}
     </article>
-  );
+  )
 }
-export default ClergyCard;
+
+export default ClergyCard

@@ -1,0 +1,17 @@
+// Development-only placeholder outlines and society reminder banner.
+@use 'sass:color';
+
+$dev-highlight: #B42318;
+
+[data-placeholder='true'] {
+  outline: 2px dashed $dev-highlight;
+  outline-offset: -2px;
+  background-color: color.change($dev-highlight, $alpha: 0.1);
+}
+
+.dev-placeholder-banner {
+  margin-bottom: 14px;
+  border: 1px dashed $dev-highlight;
+  padding: 10px 14px;
+  font-size: 0.8rem;
+}

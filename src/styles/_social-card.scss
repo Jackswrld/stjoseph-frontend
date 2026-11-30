@@ -1,0 +1,101 @@
+// Styles Contact social cards; social brand colours below are the official brand colours.
+@use 'variables' as *;
+
+$brand-youtube: #C4302B;
+$brand-facebook: #1877F2;
+$brand-tiktok: #111;
+$brand-instagram: linear-gradient(45deg, #f09433, #e6683c 30%, #dc2743 55%, #cc2366 75%, #bc1888);
+
+.social-cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.social-card {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  gap: 16px;
+  border: 1px solid $line;
+  border-radius: 14px;
+  padding: 18px 20px;
+  background: $cream-soft;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+
+  &--wide {
+    grid-column: 1 / -1;
+    padding: 22px 24px;
+  }
+
+  &--youtube .social-card__icon { background: $brand-youtube; }
+  &--instagram .social-card__icon { background: $brand-instagram; }
+  &--facebook .social-card__icon { background: $brand-facebook; }
+  &--tiktok .social-card__icon { background: $brand-tiktok; }
+
+  &--email {
+    cursor: default;
+    .social-card__icon { background: $brown-deep; }
+    strong { font-size: 0.86rem; }
+  }
+
+  &__icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 auto;
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    color: $cream-soft;
+  }
+
+  &--wide &__icon { width: 54px; height: 54px; }
+
+  &__text {
+    min-width: 0;
+
+    small {
+      display: block;
+      margin-bottom: 2px;
+      color: $gold-text;
+      font-size: 0.66rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+    }
+
+    strong {
+      display: block;
+      color: $brown-deep;
+      font-size: 1.02rem;
+      font-weight: 500;
+      overflow-wrap: anywhere;
+    }
+  }
+
+  &--wide strong { font-size: 1.25rem; }
+  &--email strong { font-size: 0.86rem; }
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  a.social-card:hover {
+    border-color: $tan;
+    box-shadow: $shadow;
+    transform: translateY(-3px);
+  }
+}
+
+@media (min-width: 768px) {
+  .social-card--wide { grid-column: 1 / -1; }
+}
+
+@media (max-width: 767px) {
+  .social-cards { grid-template-columns: 1fr; }
+  .social-card,
+  .social-card--wide { gap: 14px; padding: 16px; }
+  .social-card__icon,
+  .social-card--wide .social-card__icon { width: 44px; height: 44px; }
+  .social-card__text strong,
+  .social-card--wide .social-card__text strong { font-size: 0.92rem; }
+  .social-card--email .social-card__text strong { font-size: 0.8rem; }
+}

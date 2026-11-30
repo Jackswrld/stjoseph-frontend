@@ -1,0 +1,101 @@
+// Shared BEM building blocks for page sections, buttons, and cards.
+@use 'variables' as *;
+
+.wrap {
+  width: min(calc(100% - #{$wrap-padding * 2}), $wrap-max);
+  margin-inline: auto;
+
+  @media (max-width: 767px) {
+    width: min(calc(100% - #{$wrap-padding-mobile * 2}), $wrap-max);
+  }
+}
+
+.eyebrow {
+  color: $gold-text;
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+}
+
+.divider {
+  width: 64px;
+  height: 2px;
+  margin: 18px auto 0;
+  background: $tan-deep;
+}
+
+.page-section--soft {
+  border-top: 1px solid $line;
+  border-bottom: 1px solid $line;
+  background: $cream-soft;
+}
+
+.section-head {
+  max-width: 640px;
+  margin: 0 auto 56px;
+  text-align: center;
+
+  h2 {
+    margin-top: 12px;
+    font-size: clamp(1.9rem, 3.4vw, 2.6rem);
+
+    &::after {
+      display: block;
+      width: 54px;
+      height: 2px;
+      margin: 18px auto 0;
+      background: $gold;
+      content: '';
+    }
+  }
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  border: 1px solid $brown-deep;
+  border-radius: 2px;
+  padding: 14px 28px;
+  font-size: 0.85rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  transition: background 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+
+  &--solid {
+    background: $brown-deep;
+    color: $cream-soft;
+
+    &:hover {
+      border-color: $brown;
+      background: $brown;
+    }
+  }
+
+  &--outline {
+    background: transparent;
+    color: $brown-deep;
+
+    &:hover {
+      background: $brown-deep;
+      color: $cream-soft;
+    }
+  }
+}
+
+.card {
+  border: 1px solid $line;
+  border-radius: $radius;
+  background: $cream-soft;
+
+  &--hover {
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+
+    &:hover {
+      box-shadow: $shadow;
+      transform: translateY(-5px);
+    }
+  }
+}

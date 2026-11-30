@@ -1,38 +1,54 @@
 @use 'variables' as *;
 
-.social-links {
+.social-icons {
   display: flex;
-  flex-wrap: wrap;
+  align-items: center;
   gap: 10px;
-  margin: 16px 0 0;
-  padding: 0;
-  list-style: none;
 
-  li {
-    margin: 0;
-  }
-
-  a {
+  .icon-btn {
     display: inline-flex;
+    width: 34px;
+    height: 34px;
+    flex: 0 0 34px;
     align-items: center;
     justify-content: center;
-    width: 42px;
-    height: 42px;
-    margin: 0;
-    border: 1px solid rgba($color-gold, 0.6);
+    border: 1px solid $line;
     border-radius: 50%;
-    color: $color-card;
-    transition: color 0.25s ease, background 0.25s ease, transform 0.25s ease;
+    color: $brown;
+    transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
 
     &:hover {
-      transform: translateY(-2px);
-      background: $color-gold;
-      color: $color-navy;
+      border-color: $tan;
+      background: $tan;
+      color: $cream-soft;
     }
 
     &:focus-visible {
-      outline: 3px solid $color-gold;
+      outline: 2px solid $gold-text;
       outline-offset: 3px;
     }
+  }
+
+  &--footer {
+    .icon-btn {
+      border-color: rgba(244, 235, 221, 0.2);
+      color: $cream-soft;
+
+      &:hover {
+        border-color: $tan;
+        background: $tan;
+        color: $cream-soft;
+      }
+
+      &:focus-visible {
+        outline-color: $cream-soft;
+      }
+    }
+  }
+}
+
+@media (max-width: #{$breakpoint-mobile - 1px}) {
+  .social-icons--header {
+    display: none;
   }
 }

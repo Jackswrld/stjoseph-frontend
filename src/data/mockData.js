@@ -10,17 +10,23 @@ import galleryImage6 from '../assets/images/gallery/gallery-6.png'
 
 // Provisional shape. Will be replaced by API data. Names may change when the backend contract is finalized.
 export const churchInfo = {
-  name: 'St. Joseph Catholic Church',
-  tagline: 'Faith • Family • Community',
-  address: '412 Road, Gowon Estate, Ipaja-Lagos',
-  phone: '+234 801 234 5678',
-  email: 'info@stjosephcatholic.org',
-  // PASTE YOUR SOCIAL MEDIA URLS HERE. A platform with an empty url is not shown in the footer.
+  name: 'St Joseph Catholic Church',
+  header_tagline: 'Gowon Estate · SMA Parish',
+  footer_tagline: 'Gowon Estate · SMA Parish · Lagos Archdiocese',
+  tagline: 'Gowon Estate · SMA Parish · Lagos Archdiocese',
+  address: '4th Avenue, 412 Road, Idimu, Lagos 102213, Lagos, Nigeria',
+  // TODO(parish): the parish phone number will be added later by the developer
+  phone: '',
+  // TODO(parish): international format, digits only, no + and no leading 0 (e.g. 234...). Until set, the WhatsApp button is hidden
+  whatsapp_number: '',
+  // TODO(parish): three conflicting versions exist; confirm with the parish
+  office_hours: 'Weekdays, 9:00am – 3:00pm',
+  email: 'media.stjosephgowonestate@gmail.com',
   social_links: [
-    { id: 'facebook', label: 'Facebook', url: 'https://www.facebook.com/share/g/1F2t8KkW5h/' },
-    { id: 'instagram', label: 'Instagram', url: 'https://www.instagram.com/stjosephgowonestate?vrfl=M2sxaHh2Zmk1bDBp' },
-    { id: 'youtube', label: 'YouTube', url: 'https://www.youtube.com/channel/UCxsRk3sgG50n1W8yHw9_ljQ' },
-    { id: 'tiktok', label: 'TikTok', url: 'https://www.tiktok.com/@stjosephgowonestate?_r=1&_t=ZS-9B6kiQYvMuL' },
+    { key: 'youtube', label: 'YouTube', handle: '@stjosephcatholicgowonestate', url: 'https://www.youtube.com/@stjosephcatholicgowonestate' },
+    { key: 'instagram', label: 'Instagram', handle: '@stjosephgowonestate', url: 'https://www.instagram.com/stjosephgowonestate/' },
+    { key: 'facebook', label: 'Facebook', handle: '@stjosephgowonestate', url: 'https://www.facebook.com/stjosephgowonestate' },
+    { key: 'tiktok', label: 'TikTok', handle: '@stjosephgowonestate', url: 'https://www.tiktok.com/@stjosephgowonestate' },
   ],
 } 
 
@@ -68,6 +74,116 @@ export const massSchedule = {
     time: '9:00 AM - 1:00 PM',
   },
 }
+
+// Display rows for now. Later they are produced from the /schedule/ API by a mapper; the components must not care where the rows come from.
+export const liturgy_mass_rows = [
+    { id: 1, label: 'Sunday — First Mass', value: '6:30 AM', category: 'mass' },
+    { id: 2, label: 'Sunday — Second Mass', value: '9:00 AM', category: 'mass' },
+    { id: 3, label: 'Sunday — Evening Mass', value: '6:00 PM', category: 'mass' },
+    { id: 4, label: 'Monday – Friday', value: '6:30 AM', category: 'mass' },
+    { id: 5, label: 'Saturday', value: '7:00 AM', category: 'mass' },
+    { id: 6, label: 'Confessions', value: 'Before every Mass', category: 'confession' },
+]
+
+export const liturgy_adoration_rows = [
+  { id: 1, label: 'Exposition', value: 'After the 6:30 AM Mass' },
+  { id: 2, label: 'Benediction', value: '5:00 PM' },
+  { id: 3, label: 'Confessions available', value: 'Throughout the day' },
+]
+
+export const outstation = {
+  eyebrow: 'Outstation',
+  name: 'Our Lady Queen of Peace',
+  text: 'Cele Street, Abule-Oki, Iyana Ipaja — a mission community served by the parish of St Joseph, extending the sacraments to families in the wider area.',
+  mass_rows: [
+    { id: 1, label: 'Sunday — First Mass', value: '6:00 AM' },
+    { id: 2, label: 'Sunday — Second Mass', value: '8:00 AM' },
+  ],
+  // TODO(parish): outstation weekday Mass time | ask: parish priest
+  weekday_row: { id: 3, label: 'Weekday Mass', value: 'To be announced' },
+}
+
+// Generated from the approved design-reference society table.
+// TODO(parish): meeting times and venues for 41 of 42 societies | ask: church leader
+export const societies = [
+  {"id":1,"name":"Legion of Mary","meeting_time":"Saturdays, 5:00 PM · Sundays, after 6:30 AM Mass","venue":"Parish Hall"},
+  {"id":2,"name":"Catholic Women Organisation (CWO)","meeting_time":"","venue":""},
+  {"id":3,"name":"Catholic Men Organisation (CMO)","meeting_time":"","venue":""},
+  {"id":4,"name":"Catholic Youth Organisation of Nigeria (CYON)","meeting_time":"","venue":""},
+  {"id":5,"name":"Parish Choir","meeting_time":"","venue":""},
+  {"id":6,"name":"Altar Servers’ Guild","meeting_time":"","venue":""},
+  {"id":7,"name":"Board of Church Warden","meeting_time":"","venue":""},
+  {"id":8,"name":"Guild of Catechists","meeting_time":"","venue":""},
+  {"id":9,"name":"St. Vincent de Paul Society","meeting_time":"","venue":""},
+  {"id":10,"name":"Block Rosary Crusade","meeting_time":"","venue":""},
+  {"id":11,"name":"Catholic Charismatic Renewal","meeting_time":"","venue":""},
+  {"id":12,"name":"Sacred Heart Association","meeting_time":"","venue":""},
+  {"id":13,"name":"Divine Mercy Prayer Group","meeting_time":"","venue":""},
+  {"id":14,"name":"Knights of St. John International","meeting_time":"","venue":""},
+  {"id":15,"name":"Ladies Auxiliary (Knights of St. John)","meeting_time":"","venue":""},
+  {"id":16,"name":"Apostleship of Prayer","meeting_time":"","venue":""},
+  {"id":17,"name":"Sacred Heart Confraternity","meeting_time":"","venue":""},
+  {"id":18,"name":"St. Anthony’s Guild","meeting_time":"","venue":""},
+  {"id":19,"name":"St. Jude Thaddeus Prayer Group","meeting_time":"","venue":""},
+  {"id":20,"name":"Our Lady of Perpetual Help Devotees","meeting_time":"","venue":""},
+  {"id":21,"name":"Family and Human Life Committee (FAHOL)","meeting_time":"","venue":""},
+  {"id":22,"name":"Justice, Development and Peace/Caritas (JDPC)","meeting_time":"","venue":""},
+  {"id":23,"name":"Pontifical Missionary Childhood","meeting_time":"","venue":""},
+  {"id":24,"name":"Bible Study Group","meeting_time":"","venue":""},
+  {"id":25,"name":"Couples for Christ","meeting_time":"","venue":""},
+  {"id":26,"name":"Marriage Encounter","meeting_time":"","venue":""},
+  {"id":27,"name":"Prison Ministry","meeting_time":"","venue":""},
+  {"id":28,"name":"Sick & Hospital Visitation Ministry","meeting_time":"","venue":""},
+  {"id":29,"name":"Youth Choir","meeting_time":"","venue":""},
+  {"id":30,"name":"Holy Family Society","meeting_time":"","venue":""},
+  {"id":31,"name":"St Michael Society","meeting_time":"","venue":""},
+  {"id":32,"name":"St John de Baptist","meeting_time":"","venue":""},
+  {"id":33,"name":"St Patrick","meeting_time":"","venue":""},
+  {"id":34,"name":"Small Christian Community Leaders","meeting_time":"","venue":""},
+  {"id":35,"name":"Women of Divine Love","meeting_time":"","venue":""},
+  {"id":36,"name":"Vocations Promotion Committee","meeting_time":"","venue":""},
+  {"id":37,"name":"Welfare Committee","meeting_time":"","venue":""},
+  {"id":38,"name":"Extraordinary Ministers of Holy Communion","meeting_time":"","venue":""},
+  {"id":39,"name":"Missionary Childhood Association (MCA)","meeting_time":"","venue":""},
+  {"id":40,"name":"Serra Club","meeting_time":"","venue":""},
+  {"id":41,"name":"SMA Support Group","meeting_time":"","venue":""},
+  {"id":42,"name":"St Francis","meeting_time":"","venue":""},
+]
+
+// TODO(parish): Harvest 2027 Thanksgiving Mass date and Geopolitical Day date | ask: church leader
+export const harvest_rows = [
+  { id: 1, label: 'Harvest 2027 · Thanksgiving Mass', value: 'Coming soon' },
+  { id: 2, label: 'Geopolitical Day', value: 'To be announced' },
+]
+
+// TODO(parish): Holy Childhood meeting time; confirm Children's Mass Sunday 9:00 AM equals the Second Mass time | ask: parish priest
+export const children_mass_rows = [
+  { id: 1, label: "Children's Mass & Liturgy", value: 'Sunday, 9:00 AM' },
+  { id: 2, label: 'Holy Childhood Association Meeting', value: 'To be announced' },
+]
+
+// Provides the approved Home hero copy.
+export const home_hero = {
+  eyebrow: 'Archdiocese of Lagos · Ipaja Deanery',
+  title_lead: 'Welcome to',
+  title_accent: 'St Joseph',
+  title_tail: 'Catholic Church',
+  location: 'Gowon Estate, Ipaja, Lagos',
+  location_emphasis: 'a Parish of the Society of African Missions (SMA)',
+}
+
+function toTimeField(displayTime) {
+  const [clock, period] = displayTime.split(' ')
+  const [hourText, minute] = clock.split(':')
+  const hour = Number(hourText)
+  const hour24 = period === 'PM' ? (hour % 12) + 12 : hour % 12
+  return `${String(hour24).padStart(2, '0')}:${minute}`
+}
+
+// Derives the Home hero times from the existing Sunday schedule.
+export const sunday_mass_times = massSchedule.sunday_masses
+  .filter(({ label }) => ['First Mass', 'Second Mass', 'Evening Mass'].includes(label))
+  .map(({ time }) => toTimeField(time))
 
 // Will be calculated from the real time later.
 export const massToday = {
@@ -214,6 +330,7 @@ export const eventsList = [
   },
 ]
 
+// TODO(parish): confirm event reaction counts or live-count behavior | ask: church leader
 // Placeholder only; real counts come from the API after Member Login exists.
 export const mockReactionCounts = { like: 842, love: 421, pray: 372 }
 

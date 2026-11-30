@@ -1,0 +1,167 @@
+@use 'variables' as *;
+
+.get-involved-page {
+  padding: 100px 0 36px;
+
+  .page-header {
+    margin-bottom: 56px;
+  }
+}
+
+.get-involved__block {
+  margin-bottom: 0;
+
+  &--societies { margin-top: 70px; }
+  &--harvest,
+  &--program,
+  &--events { margin-top: 64px; }
+}
+
+.outstation-split {
+  display: grid;
+  grid-template-columns: 1fr;
+  overflow: hidden;
+  border: 1px solid $line;
+  border-radius: $radius;
+
+  &__panel {
+    padding: 52px 46px;
+
+    h3 {
+      margin: 12px 0 16px;
+      font-size: 1.6rem;
+    }
+
+    p { font-size: 0.95rem; }
+
+    .mass-times-list {
+      max-width: none;
+      margin-top: 22px;
+
+      li { border-color: rgba($brown-deep, 0.3); }
+    }
+  }
+
+  &__panel--tan {
+    background: $tan;
+    color: $brown-deep;
+
+    .eyebrow,
+    h3,
+    p,
+    .mass-times-list li,
+    .mass-times-list b { color: $brown-deep; }
+  }
+
+  &__panel--cream {
+    background: $cream-soft;
+    color: $brown-deep;
+
+    p { color: $brown; }
+    .btn { margin-top: 26px; }
+  }
+}
+
+.society-table-wrap {
+  margin-top: 26px;
+  overflow-x: auto;
+  border: 1px solid $line;
+  border-radius: $radius;
+  background: $cream-soft;
+
+  &:focus-visible { outline: 2px solid $tan-deep; outline-offset: 3px; }
+}
+
+.society-table {
+  width: 100%;
+  min-width: 640px;
+  border-collapse: collapse;
+  font-size: 0.86rem;
+
+  th {
+    padding: 14px 18px;
+    background: $brown-deep;
+    color: $cream-soft;
+    font-size: 0.7rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-align: left;
+    text-transform: uppercase;
+  }
+
+  td {
+    padding: 12px 18px;
+    border-bottom: 1px solid $line;
+    color: $brown;
+    vertical-align: top;
+  }
+
+  tbody tr:nth-child(even) { background: $cream-soft; }
+  &__number { width: 64px; color: $gold-text !important; font-weight: 500; text-align: center; }
+  &__name { color: $brown-deep !important; font-weight: 500; }
+}
+
+.liturgy-block--alt.get-involved__block {
+  padding: 40px 44px;
+}
+
+.get-involved__block--harvest .mass-times-list { max-width: 520px; }
+
+.get-involved__program-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+  margin-top: 28px;
+}
+
+.program-card {
+  min-width: 0;
+  border: 1px solid $line;
+  border-radius: $radius;
+  padding: 28px 26px;
+  background: $cream-soft;
+
+  h3 { margin: 8px 0 14px; color: $brown-deep; font-size: 1.15rem; }
+  .mass-times-list { max-width: none; }
+
+  &--highlight {
+    border-color: $brown-deep;
+    background: $brown-deep;
+
+    .eyebrow { color: $tan; }
+    h3 { color: $cream-soft; }
+    .mass-times-list li { border-color: rgba($cream, 0.18); color: rgba($cream, 0.82); }
+    .mass-times-list b { color: $cream-soft; }
+  }
+}
+
+.get-involved__program-note {
+  margin-top: 32px;
+  color: $tan-deep;
+  font-size: 0.86rem;
+  font-style: italic;
+  text-align: center;
+}
+
+.get-involved__events-list {
+  background: transparent;
+
+  .events-page__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .event-card-skeleton { background: linear-gradient(100deg, $cream 20%, $cream-soft 45%, $cream 70%); }
+}
+
+@media (min-width: 1024px) {
+  .outstation-split { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .get-involved__program-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+@media (max-width: 1023px) {
+  .get-involved__events-list .events-page__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 767px) {
+  .get-involved-page { padding: 72px 0 28px; }
+  .outstation-split__panel { padding: 36px 24px; }
+  .liturgy-block--alt.get-involved__block { padding: 30px 24px; }
+  .get-involved__events-list .events-page__grid { grid-template-columns: 1fr; }
+}

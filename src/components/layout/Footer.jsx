@@ -1,75 +1,28 @@
-import { Mail, MapPin, Phone } from 'lucide-react'
-import { Link } from 'react-router-dom'
-import logo from '../../assets/images/Logo.jpg'
 import { churchInfo } from '../../data/mockData'
-import SocialLinks from './SocialLinks'
+import SocialLinks from '../common/SocialIcons'
+import parishLogo from '../../assets/images/logo-parish.jpg'
 
-const quickLinks = [
-  { label: 'Home', path: '/' },
-  { label: 'About', path: '/about' },
-  { label: 'Mass & Sacraments', path: '/mass-sacraments' },
-  { label: 'News', path: '/parish-news' },
-  { label: 'Contact', path: '/contact' },
-]
-
-const ministryLinks = [
-  { label: 'Societies', path: '/societies' },
-  { label: 'Events', path: '/events' },
-  { label: 'Gallery', path: '/gallery' },
-  { label: 'Parish Calendar', path: '/events' },
-]
-
-// Displays shared parish identity, links, and contact details.
+// Displays the parish identity, approved social links, and copyright details.
 function Footer() {
   const year = new Date().getFullYear()
 
   return (
     <footer className="footer">
-      <div className="footer__inner">
-        <div className="footer__brand">
-          <img src={logo} alt="St. Joseph Catholic Church logo" />
-          <h2>{churchInfo.name}</h2>
-          <p>{churchInfo.tagline}</p>
-          <SocialLinks links={churchInfo.social_links} />
+      <div className="footer__inner wrap">
+        <div className="footer__top">
+          <div className="footer__brand">
+            <img src={parishLogo} width="42" height="42" alt="St Joseph Catholic Church logo" />
+            <span className="footer__brand-copy">
+              <span className="footer__name">{churchInfo.name}</span>
+              <span className="footer__tagline">{churchInfo.footer_tagline}</span>
+            </span>
+          </div>
+          <SocialLinks variant="footer" links={churchInfo.social_links} />
         </div>
-
-        <div>
-          <h3>Quick Links</h3>
-          {quickLinks.map((link) => (
-            <Link to={link.path} key={link.path}>
-              {link.label}
-            </Link>
-          ))}
+        <div className="footer__bottom">
+          <p>© {year} {churchInfo.name}, Gowon Estate. All Rights Reserved.</p>
+          <p>A Parish of the Society of African Missions — Lagos Archdiocese</p>
         </div>
-
-        <div>
-          <h3>Our Ministries</h3>
-          {ministryLinks.map((link) => (
-            <Link to={link.path} key={`${link.label}-${link.path}`}>
-              {link.label}
-            </Link>
-          ))}
-        </div>
-
-        <div className="footer__contact">
-          <h3>Contact Us</h3>
-          <p>
-            <MapPin size={17} />
-            {churchInfo.address}
-          </p>
-          <p>
-            <Phone size={17} />
-            {churchInfo.phone}
-          </p>
-          <p>
-            <Mail size={17} />
-            {churchInfo.email}
-          </p>
-        </div>
-      </div>
-      <div className="footer__bottom">
-        <p>© {year} St. Joseph Catholic Church. All rights reserved.</p>
-        <p>Privacy Policy | Terms & Conditions</p>
       </div>
     </footer>
   )
