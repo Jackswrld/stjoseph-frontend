@@ -1,82 +1,170 @@
+// Styles the Sacraments page as a grouped phone list and separate responsive cards.
 @use 'variables' as *;
 
 .sacraments-page {
   padding: 100px 0;
 }
 
+.sacraments-page .page-header p {
+  max-width: 36ch;
+}
+
 .sacrament-grid {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 22px;
+  margin: 0;
+  overflow: hidden;
+  border: 1px solid $line;
+  border-radius: $radius;
+  background: $cream-soft;
+  list-style: none;
 
-  &__reveal {
-    height: 100%;
+  &__item {
+    min-width: 0;
+    list-style: none;
+
+    &:last-child .sacrament-card { border-bottom: 0; }
+  }
+
+  &__next-step {
+    display: flex;
+    justify-content: center;
+    margin-top: 40px;
   }
 }
 
 .sacraments-page .sacrament-card {
-  height: 100%;
-  min-height: 0;
-  border: 1px solid $line;
-  border-radius: $radius;
-  padding: 30px 24px;
-  background: $cream-soft;
+  display: grid;
+  grid-template-columns: 48px minmax(0, 1fr);
+  align-items: start;
+  column-gap: 14px;
+  min-width: 0;
+  border: 0;
+  border-bottom: 1px solid $line;
+  border-left: 3px solid transparent;
+  border-radius: 0;
+  padding: 20px 18px 20px 15px;
+  background: transparent;
   box-shadow: none;
   text-align: left;
   transition: none;
 
-  &:hover {
-    transform: none;
-    box-shadow: none;
+  &:hover { transform: none; box-shadow: none; }
+
+  &:target {
+    border-left-color: $gold-text;
+    background: $cream;
   }
 
-  svg {
-    display: block;
-    width: 28px;
-    height: 28px;
-    margin-bottom: 16px;
-    color: $tan-deep;
+  &__icon-wrap {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 48px;
+    width: 48px;
+    height: 48px;
+    border: 1px solid $line;
+    border-radius: 50%;
+    background: $cream;
   }
 
   .sacrament-card__icon {
     display: block;
+    width: 24px;
+    height: 24px;
+    margin: 0;
     border: 0;
     border-radius: 0;
     padding: 0;
     background: transparent;
+    color: $tan-deep;
   }
 
+  &__content { min-width: 0; overflow-wrap: anywhere; }
+
   h2 {
-    margin: 0 0 8px;
-    font-size: 1.12rem;
+    margin: 2px 0 6px;
+    color: $brown-deep;
+    font-family: $font-display;
+    font-size: 1.3rem;
+    font-weight: 500;
+    line-height: 1.25;
+    overflow-wrap: anywhere;
   }
 
   p {
     margin: 0;
     color: $brown;
-    font-size: 0.84rem;
+    font-family: $font-body;
+    font-size: 1rem;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
   }
 }
 
-@media (min-width: 480px) {
+@media (min-width: 768px) {
+  .sacraments-page {
+    padding: 100px 0;
+  }
+
   .sacrament-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+    overflow: visible;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+  }
+
+  .sacrament-grid__item { display: flex; }
+
+  .sacraments-page .sacrament-card {
+    display: block;
+    flex: 1;
+    height: 100%;
+    border: 1px solid $line;
+    border-radius: $radius;
+    padding: 30px 24px;
+    background: $cream-soft;
+
+    &:target {
+      border-color: $tan-deep;
+      box-shadow: $shadow;
+    }
+
+    &__icon-wrap {
+      display: block;
+      width: auto;
+      height: auto;
+      border: 0;
+      border-radius: 0;
+      background: transparent;
+    }
+
+    .sacrament-card__icon {
+      width: 28px;
+      height: 28px;
+      margin-bottom: 16px;
+    }
+
+    h2 {
+      margin: 0 0 8px;
+      font-size: 1.2rem;
+      line-height: 1.3;
+    }
+
+    p {
+      font-size: 0.95rem;
+      line-height: 1.6;
+    }
   }
 }
 
 @media (min-width: 1024px) {
-  .sacrament-grid {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-  }
+  .sacrament-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
 
-@media (max-width: 767px) {
-  .sacraments-page {
-    padding: 72px 0;
-  }
-}
-
-@media (prefers-reduced-motion: no-preference) {
+@media (hover: hover) and (prefers-reduced-motion: no-preference) and (min-width: 768px) {
   .sacraments-page .sacrament-card {
     transition: transform 0.25s ease, box-shadow 0.25s ease;
 
@@ -84,5 +172,21 @@
       transform: translateY(-5px);
       box-shadow: $shadow;
     }
+  }
+}
+
+@media (max-width: 767px) {
+  .sacraments-page {
+    padding: 56px 0 80px;
+  }
+
+  .sacraments-page .page-header p {
+    max-width: 36ch;
+    font-size: 1rem;
+    line-height: 1.6;
+  }
+
+  .sacrament-grid__next-step {
+    .btn { width: 100%; min-height: 48px; }
   }
 }

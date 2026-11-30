@@ -1,14 +1,30 @@
 import { sacraments } from '../../data/sacramentsContent'
+import { joinMinistry } from '../../data/getInvolvedContent'
+import { isPathVisible } from '../../data/navigation'
+import { Link } from 'react-router-dom'
+import Reveal from '../common/Reveal'
 import SacramentCard from './SacramentCard'
 
-// Arranges cards responsively; one narrow-screen column improves reading on phones compared with the prototype.
+// Arranges the seven sacrament anchors and conditionally shows the parish-office next step.
 function SacramentGrid() {
   return (
-    <div className="sacrament-grid">
-      {sacraments.map((sacrament) => (
-        <SacramentCard key={sacrament.key} sacrament={sacrament} />
-      ))}
-    </div>
+    <>
+      <ul className="sacrament-grid" role="list">
+        {sacraments.map((sacrament) => (
+          <li className="sacrament-grid__item" key={sacrament.key}>
+            <SacramentCard sacrament={sacrament} />
+          </li>
+        ))}
+      </ul>
+      {isPathVisible('/contact') ? (
+        // Next step for visitors: registration is arranged with the parish office.
+        <Reveal>
+          <div className="sacrament-grid__next-step">
+            <Link className="btn btn--solid" to="/contact">{joinMinistry.button_label}</Link>
+          </div>
+        </Reveal>
+      ) : null}
+    </>
   )
 }
 
