@@ -27,7 +27,7 @@ export function SacramentIcon({ name }) {
 
   return (
     <svg
-      className="sacrament-card__icon"
+      className="sacraments-card__icon"
       viewBox="0 0 24 24"
       fill="none"
       stroke="currentColor"

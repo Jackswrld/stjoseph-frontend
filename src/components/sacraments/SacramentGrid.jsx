@@ -12,7 +12,9 @@ function SacramentGrid() {
       <ul className="sacrament-grid" role="list">
         {sacraments.map((sacrament) => (
           <li className="sacrament-grid__item" key={sacrament.key}>
-            <SacramentCard sacrament={sacrament} />
+            <Reveal className="sacrament-grid__reveal">
+              <SacramentCard sacrament={sacrament} />
+            </Reveal>
           </li>
         ))}
       </ul>
